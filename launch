@@ -43,8 +43,15 @@ def build_css_once():
         print(f"⚠️ Tailwind build warning: {res.stderr.strip()}")
 
 def wrap_command(cmd):
-    # Pass PYTHONPATH and PYTHONUNBUFFERED so python scripts can locate src module from anywhere
-    return f"export PYTHONPATH='{ROOT_DIR}'; export PYTHONUNBUFFERED=1; {cmd}"
+    # Pass PYTHONPATH and PYTHONUNBUFFERED so python scripts can locate src module from anywhere.
+    # Prepend the venv's bin to PATH so a bare `python3`/`pip` in a node's cmd
+    # resolves to the venv (with pyzmq/protobuf installed), not the system
+    # interpreter - without this, any node spawned inside tmux silently gets
+    # the wrong python and crashes with ModuleNotFoundError on startup,
+    # which (since it's the pane's only process) kills that pane and, if
+    # it's the session's only pane, the whole tmux session along with it.
+    venv_bin = os.path.join(ROOT_DIR, ".venv", "bin")
+    return f"export PYTHONPATH='{ROOT_DIR}'; export PYTHONUNBUFFERED=1; export PATH='{venv_bin}:$PATH'; {cmd}"
 
 def launch_session(mode):
     check_dependencies()
