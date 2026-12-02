@@ -17,7 +17,7 @@ message Quaternion {
 }
 
 message SensorData {
-  uint64 timestamp_us = 1
+  uint64 timestamp_us = 1;
   Vector3D acceleration = 2;
   Vector3D angular_velocity = 3;
   float depth = 4;
