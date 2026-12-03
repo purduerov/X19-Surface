@@ -1,0 +1,63 @@
+{
+  "default": {
+    "joystick": {
+      "linear": {
+        "x": {
+          "device": "joystick_right",
+          "axis": 1,
+          "scale": 1.0,
+          "invert": true
+        },
+        "y": {
+          "device": "joystick_right",
+          "axis": 0,
+          "scale": 1.0,
+          "invert": false
+        },
+        "z": {
+          "device": "joystick_right",
+          "axis": 2,
+          "scale": 1.0,
+          "invert": false
+        }
+      },
+      "angular": {
+        "x": {
+          "device": "joystick_left",
+          "axis": 0,
+          "scale": 1.0,
+          "invert": false
+        },
+        "y": {
+          "device": "joystick_left",
+          "axis": 1,
+          "scale": 1.0,
+          "invert": false
+        },
+        "z": {
+          "device": "joystick_left",
+          "axis": 2,
+          "scale": 1.0,
+          "invert": false
+        }
+      }
+    },
+    "buttons": {
+      "tool_toggle": []
+    },
+    "trims": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+    },
+    "dead_zone": 0.09,
+    "scale_factors": {
+      "translational_x": 1.0,
+      "translational_y": 1.0,
+      "translational_z": 1.0,
+      "rotational_x": 1.0,
+      "rotational_y": 1.0,
+      "rotational_z": 1.0
+    }
+  }
+}

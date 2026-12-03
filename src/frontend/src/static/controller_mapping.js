@@ -6,6 +6,8 @@
 // Global state variables
 let socket = io();
 let lastHeartbeat = 0;
+let controllerReportedActive = false;
+let connectedControllerCount = 0;
 let checkStatusInterval;
 let activeMappingName = 'None';
 let currentConfig = null;
@@ -28,6 +30,8 @@ socket.on('connect', function() {
 socket.on('disconnect', function() {
     // Log
     console.log("Socket disconnected");
+    controllerReportedActive = false;
+    connectedControllerCount = 0;
     updateControllerStatus('disconnected');
     
     // Clear active mapping when disconnected
@@ -35,9 +39,6 @@ socket.on('disconnect', function() {
     document.getElementById('active-mapping-name').textContent = 'None';
     highlightActiveMapping(''); // Clear any active highlights
     
-    if (checkStatusInterval) {
-        clearInterval(checkStatusInterval);
-    }
 });
 
 socket.on('rov_velocity', function(data) {
@@ -116,10 +117,17 @@ function updateVelocityDisplay(data) {
 socket.on('heartbeat', function(msg) {
     try {
         const data = typeof msg === 'string' ? JSON.parse(msg) : msg;
-        
-        if (data.node === 'controller' && data.status === 'active') {
+
+        if (data.node === 'controller') {
             lastHeartbeat = Date.now();
-            updateControllerStatus('connected');
+            controllerReportedActive = data.status === 'active';
+            connectedControllerCount = Number.isInteger(data.connected_controllers)
+                ? data.connected_controllers
+                : 0;
+            updateControllerStatus(
+                controllerReportedActive ? 'connected' : 'disconnected',
+                connectedControllerCount
+            );
         }
     } catch (err) {
         console.error('Error handling heartbeat:', err);
@@ -140,7 +148,7 @@ function checkControllerStatus() {
     const now = Date.now();
     const timeSinceHeartbeat = now - lastHeartbeat;
     
-    if (lastHeartbeat === 0) {
+    if (!controllerReportedActive || lastHeartbeat === 0) {
         updateControllerStatus('disconnected');
     } else if (timeSinceHeartbeat > 10000) {
         updateControllerStatus('disconnected');
@@ -151,13 +159,15 @@ function checkControllerStatus() {
     }
 }
 
-function updateControllerStatus(status) {
+function updateControllerStatus(status, connectedCount = connectedControllerCount) {
     const indicator = document.getElementById('controller-status-indicator');
     const text = document.getElementById('controller-status-text');
     
     if (status === 'connected') {
         indicator.className = 'status-indicator status-connected';
-        text.textContent = 'Connected';
+        text.textContent = connectedCount > 0
+            ? `Connected (${connectedCount} controller${connectedCount === 1 ? '' : 's'})`
+            : 'Connected';
     } else if (status === 'stale') {
         indicator.className = 'status-indicator status-stale';
         text.textContent = 'Stale';

@@ -27,6 +27,24 @@ message JoystickCommand {
   float pitch = 5;     // -1.0 to 1.0
   float roll = 6;      // -1.0 to 1.0
   float yaw = 7;       // -1.0 to 1.0 (heading)
+  uint32 is_fine = 8;  // power mode
+  bool is_pool_centric = 9;
+  bool pitch_lock = 10;
+  bool depth_lock = 11;
+}
+
+// Node liveness and attached joystick count, forwarded to the web frontend.
+message Heartbeat {
+  uint64 timestamp_us = 1;
+  string node = 2;
+  string status = 3;
+  string location = 4;
+  uint32 connected_controllers = 5;
+}
+
+// Active controller mapping selected in the web frontend.
+message ControllerMapping {
+  string name = 1;
 }
 
 // testing message

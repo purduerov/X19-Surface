@@ -134,10 +134,19 @@ When deploying on the ROV tether network (Topside laptop + Raspberry Pi), use th
 |:---:|:---:|:---|:---|
 | **5555** | ZMQ (TCP) | Telemetry Publisher (`hello_pub.py`) | Sensor data, depth, IMU telemetry |
 | **5556** | ZMQ (TCP) | Surface IP Publisher (`mediamtx_node.py`) | Surface IP discovery broadcast for camera streaming |
+| **5558** | ZMQ (TCP) | Joystick Controller (`controller_node.py`) | Publishes mapped `JoystickCommand` input for X19-Core |
+| **5562** | ZMQ (TCP) | Controller mapping updates (local) | Active mapping selections from Flask to the controller |
+| **5563** | ZMQ (TCP) | Controller heartbeat (local) | Controller liveness and connected joystick count |
 | **8554** | RTSP (TCP) | MediaMTX RTSP Receiver | Ingests camera streams pushed from `X19-Core` |
 | **8889** | WebRTC (HTTP) | MediaMTX WebRTC Streaming | Low-latency video streaming to browser UI |
 | **9997** | HTTP | MediaMTX API | MediaMTX administration and stream status API |
 | **5013** | HTTP / WS | Flask Backend (`app.py`) | Topside web GUI & SocketIO real-time dashboard |
+
+The controller node polls pygame at 50 Hz and publishes mapped `JoystickCommand`
+messages on topic `joystick`. The first detected joystick is `joystick_left`;
+the second is `joystick_right`. The Controller Mapping page sends active mapping
+selections to the node, while its status indicator reports how many joysticks the
+Surface computer detects.
 
 ### Field Setup (Over ROV Tether Network)
 1. **Topside Laptop (`X19-Surface`)**:
@@ -156,6 +165,11 @@ When deploying on the ROV tether network (Topside laptop + Raspberry Pi), use th
    ```bash
    export SURFACE_ZMQ_ADDRESS="tcp://192.168.1.100:5556"
    python3 src/python/videos/get_ip.py
+   ```
+   Configure `rov_main.py` to subscribe to the Surface joystick publisher as well
+   (replace its loopback address when using the existing Core launch command):
+   ```bash
+   python3 src/python/thrust/rov_main.py --sub-address tcp://192.168.1.100:5558
    ```
 
 ---

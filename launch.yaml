@@ -11,20 +11,30 @@ nodes:
     cmd: "python3 app.py"
     mode: "all"  # Runs in both dev and field modes
 
+  - name: "ZMQ Joystick Controller"
+    cwd: "."
+    cmd: "python3 src/zmq/python/controller/controller_node.py"
+    mode: "all"
+
+  - name: "ZMQ Heartbeat Monitor"
+    cwd: "."
+    cmd: "python3 src/zmq/python/controller/heartbeat_monitor_node.py"
+    mode: "all"
+
   - name: "Tailwind CSS Watcher"
     cwd: "src/frontend"
     cmd: "npm run dev:css"
     mode: "dev"  # Only runs in dev mode
 
-  - name: "ZMQ Depth Subscriber Node"
-    cwd: "."
-    cmd: "python3 src/zmq/python/messaging/depth_subscriber_node.py"
-    mode: "all"
+  # - name: "ZMQ Depth Subscriber Node"
+  #   cwd: "."
+  #   cmd: "python3 src/zmq/python/messaging/depth_subscriber_node.py"
+  #   mode: "all"
 
-  - name: "ZMQ Demo Telemetry Publisher"
-    cwd: "."
-    cmd: "python3 testing/hello_pub.py"
-    mode: "all"
+  # - name: "ZMQ Demo Telemetry Publisher"
+  #   cwd: "."
+  #   cmd: "python3 testing/hello_pub.py"
+  #   mode: "all"
 
   - name: "ZMQ MediaMTX Video Node"
     cwd: "."

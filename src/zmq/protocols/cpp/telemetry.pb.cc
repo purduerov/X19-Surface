@@ -63,6 +63,10 @@ PROTOBUF_CONSTEXPR JoystickCommand::JoystickCommand(
   , /*decltype(_impl_.pitch_)*/0
   , /*decltype(_impl_.roll_)*/0
   , /*decltype(_impl_.yaw_)*/0
+  , /*decltype(_impl_.is_fine_)*/0u
+  , /*decltype(_impl_.is_pool_centric_)*/false
+  , /*decltype(_impl_.pitch_lock_)*/false
+  , /*decltype(_impl_.depth_lock_)*/false
   , /*decltype(_impl_._cached_size_)*/{}} {}
 struct JoystickCommandDefaultTypeInternal {
   PROTOBUF_CONSTEXPR JoystickCommandDefaultTypeInternal()
@@ -73,6 +77,36 @@ struct JoystickCommandDefaultTypeInternal {
   };
 };
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 JoystickCommandDefaultTypeInternal _JoystickCommand_default_instance_;
+PROTOBUF_CONSTEXPR Heartbeat::Heartbeat(
+    ::_pbi::ConstantInitialized): _impl_{
+    /*decltype(_impl_.node_)*/{&::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized{}}
+  , /*decltype(_impl_.status_)*/{&::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized{}}
+  , /*decltype(_impl_.location_)*/{&::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized{}}
+  , /*decltype(_impl_.timestamp_us_)*/uint64_t{0u}
+  , /*decltype(_impl_.connected_controllers_)*/0u
+  , /*decltype(_impl_._cached_size_)*/{}} {}
+struct HeartbeatDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR HeartbeatDefaultTypeInternal()
+      : _instance(::_pbi::ConstantInitialized{}) {}
+  ~HeartbeatDefaultTypeInternal() {}
+  union {
+    Heartbeat _instance;
+  };
+};
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 HeartbeatDefaultTypeInternal _Heartbeat_default_instance_;
+PROTOBUF_CONSTEXPR ControllerMapping::ControllerMapping(
+    ::_pbi::ConstantInitialized): _impl_{
+    /*decltype(_impl_.name_)*/{&::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized{}}
+  , /*decltype(_impl_._cached_size_)*/{}} {}
+struct ControllerMappingDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR ControllerMappingDefaultTypeInternal()
+      : _instance(::_pbi::ConstantInitialized{}) {}
+  ~ControllerMappingDefaultTypeInternal() {}
+  union {
+    ControllerMapping _instance;
+  };
+};
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 ControllerMappingDefaultTypeInternal _ControllerMapping_default_instance_;
 PROTOBUF_CONSTEXPR test::test(
     ::_pbi::ConstantInitialized): _impl_{
     /*decltype(_impl_.msg_)*/{&::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized{}}
@@ -88,7 +122,7 @@ struct testDefaultTypeInternal {
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 testDefaultTypeInternal _test_default_instance_;
 }  // namespace telemetry
 }  // namespace rov
-static ::_pb::Metadata file_level_metadata_telemetry_2eproto[4];
+static ::_pb::Metadata file_level_metadata_telemetry_2eproto[6];
 static constexpr ::_pb::EnumDescriptor const** file_level_enum_descriptors_telemetry_2eproto = nullptr;
 static constexpr ::_pb::ServiceDescriptor const** file_level_service_descriptors_telemetry_2eproto = nullptr;
 
@@ -126,6 +160,28 @@ const uint32_t TableStruct_telemetry_2eproto::offsets[] PROTOBUF_SECTION_VARIABL
   PROTOBUF_FIELD_OFFSET(::rov::telemetry::JoystickCommand, _impl_.pitch_),
   PROTOBUF_FIELD_OFFSET(::rov::telemetry::JoystickCommand, _impl_.roll_),
   PROTOBUF_FIELD_OFFSET(::rov::telemetry::JoystickCommand, _impl_.yaw_),
+  PROTOBUF_FIELD_OFFSET(::rov::telemetry::JoystickCommand, _impl_.is_fine_),
+  PROTOBUF_FIELD_OFFSET(::rov::telemetry::JoystickCommand, _impl_.is_pool_centric_),
+  PROTOBUF_FIELD_OFFSET(::rov::telemetry::JoystickCommand, _impl_.pitch_lock_),
+  PROTOBUF_FIELD_OFFSET(::rov::telemetry::JoystickCommand, _impl_.depth_lock_),
+  ~0u,  // no _has_bits_
+  PROTOBUF_FIELD_OFFSET(::rov::telemetry::Heartbeat, _internal_metadata_),
+  ~0u,  // no _extensions_
+  ~0u,  // no _oneof_case_
+  ~0u,  // no _weak_field_map_
+  ~0u,  // no _inlined_string_donated_
+  PROTOBUF_FIELD_OFFSET(::rov::telemetry::Heartbeat, _impl_.timestamp_us_),
+  PROTOBUF_FIELD_OFFSET(::rov::telemetry::Heartbeat, _impl_.node_),
+  PROTOBUF_FIELD_OFFSET(::rov::telemetry::Heartbeat, _impl_.status_),
+  PROTOBUF_FIELD_OFFSET(::rov::telemetry::Heartbeat, _impl_.location_),
+  PROTOBUF_FIELD_OFFSET(::rov::telemetry::Heartbeat, _impl_.connected_controllers_),
+  ~0u,  // no _has_bits_
+  PROTOBUF_FIELD_OFFSET(::rov::telemetry::ControllerMapping, _internal_metadata_),
+  ~0u,  // no _extensions_
+  ~0u,  // no _oneof_case_
+  ~0u,  // no _weak_field_map_
+  ~0u,  // no _inlined_string_donated_
+  PROTOBUF_FIELD_OFFSET(::rov::telemetry::ControllerMapping, _impl_.name_),
   ~0u,  // no _has_bits_
   PROTOBUF_FIELD_OFFSET(::rov::telemetry::test, _internal_metadata_),
   ~0u,  // no _extensions_
@@ -138,13 +194,17 @@ static const ::_pbi::MigrationSchema schemas[] PROTOBUF_SECTION_VARIABLE(protode
   { 0, -1, -1, sizeof(::rov::telemetry::Vector3D)},
   { 9, -1, -1, sizeof(::rov::telemetry::SensorData)},
   { 20, -1, -1, sizeof(::rov::telemetry::JoystickCommand)},
-  { 33, -1, -1, sizeof(::rov::telemetry::test)},
+  { 37, -1, -1, sizeof(::rov::telemetry::Heartbeat)},
+  { 48, -1, -1, sizeof(::rov::telemetry::ControllerMapping)},
+  { 55, -1, -1, sizeof(::rov::telemetry::test)},
 };
 
 static const ::_pb::Message* const file_default_instances[] = {
   &::rov::telemetry::_Vector3D_default_instance_._instance,
   &::rov::telemetry::_SensorData_default_instance_._instance,
   &::rov::telemetry::_JoystickCommand_default_instance_._instance,
+  &::rov::telemetry::_Heartbeat_default_instance_._instance,
+  &::rov::telemetry::_ControllerMapping_default_instance_._instance,
   &::rov::telemetry::_test_default_instance_._instance,
 };
 
@@ -155,17 +215,23 @@ const char descriptor_table_protodef_telemetry_2eproto[] PROTOBUF_SECTION_VARIAB
   "celeration\030\002 \001(\0132\027.rov.telemetry.Vector3"
   "D\0221\n\020angular_velocity\030\003 \001(\0132\027.rov.teleme"
   "try.Vector3D\022\r\n\005depth\030\004 \001(\002\022\023\n\013temperatu"
-  "re\030\005 \001(\002\"\204\001\n\017JoystickCommand\022\024\n\014timestam"
+  "re\030\005 \001(\002\"\326\001\n\017JoystickCommand\022\024\n\014timestam"
   "p_us\030\001 \001(\004\022\017\n\007forward\030\002 \001(\002\022\016\n\006strafe\030\003 "
   "\001(\002\022\020\n\010vertical\030\004 \001(\002\022\r\n\005pitch\030\005 \001(\002\022\014\n\004"
-  "roll\030\006 \001(\002\022\013\n\003yaw\030\007 \001(\002\"\023\n\004test\022\013\n\003msg\030\001"
-  " \001(\tb\006proto3"
+  "roll\030\006 \001(\002\022\013\n\003yaw\030\007 \001(\002\022\017\n\007is_fine\030\010 \001(\r"
+  "\022\027\n\017is_pool_centric\030\t \001(\010\022\022\n\npitch_lock\030"
+  "\n \001(\010\022\022\n\ndepth_lock\030\013 \001(\010\"p\n\tHeartbeat\022\024"
+  "\n\014timestamp_us\030\001 \001(\004\022\014\n\004node\030\002 \001(\t\022\016\n\006st"
+  "atus\030\003 \001(\t\022\020\n\010location\030\004 \001(\t\022\035\n\025connecte"
+  "d_controllers\030\005 \001(\r\"!\n\021ControllerMapping"
+  "\022\014\n\004name\030\001 \001(\t\"\023\n\004test\022\013\n\003msg\030\001 \001(\tb\006pro"
+  "to3"
   ;
 static ::_pbi::once_flag descriptor_table_telemetry_2eproto_once;
 const ::_pbi::DescriptorTable descriptor_table_telemetry_2eproto = {
-    false, false, 412, descriptor_table_protodef_telemetry_2eproto,
+    false, false, 643, descriptor_table_protodef_telemetry_2eproto,
     "telemetry.proto",
-    &descriptor_table_telemetry_2eproto_once, nullptr, 0, 4,
+    &descriptor_table_telemetry_2eproto_once, nullptr, 0, 6,
     schemas, file_default_instances, TableStruct_telemetry_2eproto::offsets,
     file_level_metadata_telemetry_2eproto, file_level_enum_descriptors_telemetry_2eproto,
     file_level_service_descriptors_telemetry_2eproto,
@@ -814,12 +880,16 @@ JoystickCommand::JoystickCommand(const JoystickCommand& from)
     , decltype(_impl_.pitch_){}
     , decltype(_impl_.roll_){}
     , decltype(_impl_.yaw_){}
+    , decltype(_impl_.is_fine_){}
+    , decltype(_impl_.is_pool_centric_){}
+    , decltype(_impl_.pitch_lock_){}
+    , decltype(_impl_.depth_lock_){}
     , /*decltype(_impl_._cached_size_)*/{}};
 
   _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
   ::memcpy(&_impl_.timestamp_us_, &from._impl_.timestamp_us_,
-    static_cast<size_t>(reinterpret_cast<char*>(&_impl_.yaw_) -
-    reinterpret_cast<char*>(&_impl_.timestamp_us_)) + sizeof(_impl_.yaw_));
+    static_cast<size_t>(reinterpret_cast<char*>(&_impl_.depth_lock_) -
+    reinterpret_cast<char*>(&_impl_.timestamp_us_)) + sizeof(_impl_.depth_lock_));
   // @@protoc_insertion_point(copy_constructor:rov.telemetry.JoystickCommand)
 }
 
@@ -835,6 +905,10 @@ inline void JoystickCommand::SharedCtor(
     , decltype(_impl_.pitch_){0}
     , decltype(_impl_.roll_){0}
     , decltype(_impl_.yaw_){0}
+    , decltype(_impl_.is_fine_){0u}
+    , decltype(_impl_.is_pool_centric_){false}
+    , decltype(_impl_.pitch_lock_){false}
+    , decltype(_impl_.depth_lock_){false}
     , /*decltype(_impl_._cached_size_)*/{}
   };
 }
@@ -863,8 +937,8 @@ void JoystickCommand::Clear() {
   (void) cached_has_bits;
 
   ::memset(&_impl_.timestamp_us_, 0, static_cast<size_t>(
-      reinterpret_cast<char*>(&_impl_.yaw_) -
-      reinterpret_cast<char*>(&_impl_.timestamp_us_)) + sizeof(_impl_.yaw_));
+      reinterpret_cast<char*>(&_impl_.depth_lock_) -
+      reinterpret_cast<char*>(&_impl_.timestamp_us_)) + sizeof(_impl_.depth_lock_));
   _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
 }
 
@@ -927,6 +1001,38 @@ const char* JoystickCommand::_InternalParse(const char* ptr, ::_pbi::ParseContex
         if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 61)) {
           _impl_.yaw_ = ::PROTOBUF_NAMESPACE_ID::internal::UnalignedLoad<float>(ptr);
           ptr += sizeof(float);
+        } else
+          goto handle_unusual;
+        continue;
+      // uint32 is_fine = 8;
+      case 8:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 64)) {
+          _impl_.is_fine_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // bool is_pool_centric = 9;
+      case 9:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 72)) {
+          _impl_.is_pool_centric_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // bool pitch_lock = 10;
+      case 10:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 80)) {
+          _impl_.pitch_lock_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // bool depth_lock = 11;
+      case 11:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 88)) {
+          _impl_.depth_lock_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
         } else
           goto handle_unusual;
         continue;
@@ -1025,6 +1131,30 @@ uint8_t* JoystickCommand::_InternalSerialize(
     target = ::_pbi::WireFormatLite::WriteFloatToArray(7, this->_internal_yaw(), target);
   }
 
+  // uint32 is_fine = 8;
+  if (this->_internal_is_fine() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteUInt32ToArray(8, this->_internal_is_fine(), target);
+  }
+
+  // bool is_pool_centric = 9;
+  if (this->_internal_is_pool_centric() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteBoolToArray(9, this->_internal_is_pool_centric(), target);
+  }
+
+  // bool pitch_lock = 10;
+  if (this->_internal_pitch_lock() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteBoolToArray(10, this->_internal_pitch_lock(), target);
+  }
+
+  // bool depth_lock = 11;
+  if (this->_internal_depth_lock() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteBoolToArray(11, this->_internal_depth_lock(), target);
+  }
+
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
     target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
         _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
@@ -1100,6 +1230,26 @@ size_t JoystickCommand::ByteSizeLong() const {
     total_size += 1 + 4;
   }
 
+  // uint32 is_fine = 8;
+  if (this->_internal_is_fine() != 0) {
+    total_size += ::_pbi::WireFormatLite::UInt32SizePlusOne(this->_internal_is_fine());
+  }
+
+  // bool is_pool_centric = 9;
+  if (this->_internal_is_pool_centric() != 0) {
+    total_size += 1 + 1;
+  }
+
+  // bool pitch_lock = 10;
+  if (this->_internal_pitch_lock() != 0) {
+    total_size += 1 + 1;
+  }
+
+  // bool depth_lock = 11;
+  if (this->_internal_depth_lock() != 0) {
+    total_size += 1 + 1;
+  }
+
   return MaybeComputeUnknownFieldsSize(total_size, &_impl_._cached_size_);
 }
 
@@ -1163,6 +1313,18 @@ void JoystickCommand::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const 
   if (raw_yaw != 0) {
     _this->_internal_set_yaw(from._internal_yaw());
   }
+  if (from._internal_is_fine() != 0) {
+    _this->_internal_set_is_fine(from._internal_is_fine());
+  }
+  if (from._internal_is_pool_centric() != 0) {
+    _this->_internal_set_is_pool_centric(from._internal_is_pool_centric());
+  }
+  if (from._internal_pitch_lock() != 0) {
+    _this->_internal_set_pitch_lock(from._internal_pitch_lock());
+  }
+  if (from._internal_depth_lock() != 0) {
+    _this->_internal_set_depth_lock(from._internal_depth_lock());
+  }
   _this->_internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
 }
 
@@ -1181,8 +1343,8 @@ void JoystickCommand::InternalSwap(JoystickCommand* other) {
   using std::swap;
   _internal_metadata_.InternalSwap(&other->_internal_metadata_);
   ::PROTOBUF_NAMESPACE_ID::internal::memswap<
-      PROTOBUF_FIELD_OFFSET(JoystickCommand, _impl_.yaw_)
-      + sizeof(JoystickCommand::_impl_.yaw_)
+      PROTOBUF_FIELD_OFFSET(JoystickCommand, _impl_.depth_lock_)
+      + sizeof(JoystickCommand::_impl_.depth_lock_)
       - PROTOBUF_FIELD_OFFSET(JoystickCommand, _impl_.timestamp_us_)>(
           reinterpret_cast<char*>(&_impl_.timestamp_us_),
           reinterpret_cast<char*>(&other->_impl_.timestamp_us_));
@@ -1192,6 +1354,572 @@ void JoystickCommand::InternalSwap(JoystickCommand* other) {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_telemetry_2eproto_getter, &descriptor_table_telemetry_2eproto_once,
       file_level_metadata_telemetry_2eproto[2]);
+}
+
+// ===================================================================
+
+class Heartbeat::_Internal {
+ public:
+};
+
+Heartbeat::Heartbeat(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                         bool is_message_owned)
+  : ::PROTOBUF_NAMESPACE_ID::Message(arena, is_message_owned) {
+  SharedCtor(arena, is_message_owned);
+  // @@protoc_insertion_point(arena_constructor:rov.telemetry.Heartbeat)
+}
+Heartbeat::Heartbeat(const Heartbeat& from)
+  : ::PROTOBUF_NAMESPACE_ID::Message() {
+  Heartbeat* const _this = this; (void)_this;
+  new (&_impl_) Impl_{
+      decltype(_impl_.node_){}
+    , decltype(_impl_.status_){}
+    , decltype(_impl_.location_){}
+    , decltype(_impl_.timestamp_us_){}
+    , decltype(_impl_.connected_controllers_){}
+    , /*decltype(_impl_._cached_size_)*/{}};
+
+  _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+  _impl_.node_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.node_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (!from._internal_node().empty()) {
+    _this->_impl_.node_.Set(from._internal_node(),
+      _this->GetArenaForAllocation());
+  }
+  _impl_.status_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.status_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (!from._internal_status().empty()) {
+    _this->_impl_.status_.Set(from._internal_status(),
+      _this->GetArenaForAllocation());
+  }
+  _impl_.location_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.location_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (!from._internal_location().empty()) {
+    _this->_impl_.location_.Set(from._internal_location(),
+      _this->GetArenaForAllocation());
+  }
+  ::memcpy(&_impl_.timestamp_us_, &from._impl_.timestamp_us_,
+    static_cast<size_t>(reinterpret_cast<char*>(&_impl_.connected_controllers_) -
+    reinterpret_cast<char*>(&_impl_.timestamp_us_)) + sizeof(_impl_.connected_controllers_));
+  // @@protoc_insertion_point(copy_constructor:rov.telemetry.Heartbeat)
+}
+
+inline void Heartbeat::SharedCtor(
+    ::_pb::Arena* arena, bool is_message_owned) {
+  (void)arena;
+  (void)is_message_owned;
+  new (&_impl_) Impl_{
+      decltype(_impl_.node_){}
+    , decltype(_impl_.status_){}
+    , decltype(_impl_.location_){}
+    , decltype(_impl_.timestamp_us_){uint64_t{0u}}
+    , decltype(_impl_.connected_controllers_){0u}
+    , /*decltype(_impl_._cached_size_)*/{}
+  };
+  _impl_.node_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.node_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  _impl_.status_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.status_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  _impl_.location_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.location_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+}
+
+Heartbeat::~Heartbeat() {
+  // @@protoc_insertion_point(destructor:rov.telemetry.Heartbeat)
+  if (auto *arena = _internal_metadata_.DeleteReturnArena<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>()) {
+  (void)arena;
+    return;
+  }
+  SharedDtor();
+}
+
+inline void Heartbeat::SharedDtor() {
+  GOOGLE_DCHECK(GetArenaForAllocation() == nullptr);
+  _impl_.node_.Destroy();
+  _impl_.status_.Destroy();
+  _impl_.location_.Destroy();
+}
+
+void Heartbeat::SetCachedSize(int size) const {
+  _impl_._cached_size_.Set(size);
+}
+
+void Heartbeat::Clear() {
+// @@protoc_insertion_point(message_clear_start:rov.telemetry.Heartbeat)
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  _impl_.node_.ClearToEmpty();
+  _impl_.status_.ClearToEmpty();
+  _impl_.location_.ClearToEmpty();
+  ::memset(&_impl_.timestamp_us_, 0, static_cast<size_t>(
+      reinterpret_cast<char*>(&_impl_.connected_controllers_) -
+      reinterpret_cast<char*>(&_impl_.timestamp_us_)) + sizeof(_impl_.connected_controllers_));
+  _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+}
+
+const char* Heartbeat::_InternalParse(const char* ptr, ::_pbi::ParseContext* ctx) {
+#define CHK_(x) if (PROTOBUF_PREDICT_FALSE(!(x))) goto failure
+  while (!ctx->Done(&ptr)) {
+    uint32_t tag;
+    ptr = ::_pbi::ReadTag(ptr, &tag);
+    switch (tag >> 3) {
+      // uint64 timestamp_us = 1;
+      case 1:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 8)) {
+          _impl_.timestamp_us_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // string node = 2;
+      case 2:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 18)) {
+          auto str = _internal_mutable_node();
+          ptr = ::_pbi::InlineGreedyStringParser(str, ptr, ctx);
+          CHK_(ptr);
+          CHK_(::_pbi::VerifyUTF8(str, "rov.telemetry.Heartbeat.node"));
+        } else
+          goto handle_unusual;
+        continue;
+      // string status = 3;
+      case 3:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 26)) {
+          auto str = _internal_mutable_status();
+          ptr = ::_pbi::InlineGreedyStringParser(str, ptr, ctx);
+          CHK_(ptr);
+          CHK_(::_pbi::VerifyUTF8(str, "rov.telemetry.Heartbeat.status"));
+        } else
+          goto handle_unusual;
+        continue;
+      // string location = 4;
+      case 4:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 34)) {
+          auto str = _internal_mutable_location();
+          ptr = ::_pbi::InlineGreedyStringParser(str, ptr, ctx);
+          CHK_(ptr);
+          CHK_(::_pbi::VerifyUTF8(str, "rov.telemetry.Heartbeat.location"));
+        } else
+          goto handle_unusual;
+        continue;
+      // uint32 connected_controllers = 5;
+      case 5:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 40)) {
+          _impl_.connected_controllers_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      default:
+        goto handle_unusual;
+    }  // switch
+  handle_unusual:
+    if ((tag == 0) || ((tag & 7) == 4)) {
+      CHK_(ptr);
+      ctx->SetLastTag(tag);
+      goto message_done;
+    }
+    ptr = UnknownFieldParse(
+        tag,
+        _internal_metadata_.mutable_unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(),
+        ptr, ctx);
+    CHK_(ptr != nullptr);
+  }  // while
+message_done:
+  return ptr;
+failure:
+  ptr = nullptr;
+  goto message_done;
+#undef CHK_
+}
+
+uint8_t* Heartbeat::_InternalSerialize(
+    uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const {
+  // @@protoc_insertion_point(serialize_to_array_start:rov.telemetry.Heartbeat)
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  // uint64 timestamp_us = 1;
+  if (this->_internal_timestamp_us() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteUInt64ToArray(1, this->_internal_timestamp_us(), target);
+  }
+
+  // string node = 2;
+  if (!this->_internal_node().empty()) {
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
+      this->_internal_node().data(), static_cast<int>(this->_internal_node().length()),
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE,
+      "rov.telemetry.Heartbeat.node");
+    target = stream->WriteStringMaybeAliased(
+        2, this->_internal_node(), target);
+  }
+
+  // string status = 3;
+  if (!this->_internal_status().empty()) {
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
+      this->_internal_status().data(), static_cast<int>(this->_internal_status().length()),
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE,
+      "rov.telemetry.Heartbeat.status");
+    target = stream->WriteStringMaybeAliased(
+        3, this->_internal_status(), target);
+  }
+
+  // string location = 4;
+  if (!this->_internal_location().empty()) {
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
+      this->_internal_location().data(), static_cast<int>(this->_internal_location().length()),
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE,
+      "rov.telemetry.Heartbeat.location");
+    target = stream->WriteStringMaybeAliased(
+        4, this->_internal_location(), target);
+  }
+
+  // uint32 connected_controllers = 5;
+  if (this->_internal_connected_controllers() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteUInt32ToArray(5, this->_internal_connected_controllers(), target);
+  }
+
+  if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
+    target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+        _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:rov.telemetry.Heartbeat)
+  return target;
+}
+
+size_t Heartbeat::ByteSizeLong() const {
+// @@protoc_insertion_point(message_byte_size_start:rov.telemetry.Heartbeat)
+  size_t total_size = 0;
+
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  // string node = 2;
+  if (!this->_internal_node().empty()) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
+        this->_internal_node());
+  }
+
+  // string status = 3;
+  if (!this->_internal_status().empty()) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
+        this->_internal_status());
+  }
+
+  // string location = 4;
+  if (!this->_internal_location().empty()) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
+        this->_internal_location());
+  }
+
+  // uint64 timestamp_us = 1;
+  if (this->_internal_timestamp_us() != 0) {
+    total_size += ::_pbi::WireFormatLite::UInt64SizePlusOne(this->_internal_timestamp_us());
+  }
+
+  // uint32 connected_controllers = 5;
+  if (this->_internal_connected_controllers() != 0) {
+    total_size += ::_pbi::WireFormatLite::UInt32SizePlusOne(this->_internal_connected_controllers());
+  }
+
+  return MaybeComputeUnknownFieldsSize(total_size, &_impl_._cached_size_);
+}
+
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData Heartbeat::_class_data_ = {
+    ::PROTOBUF_NAMESPACE_ID::Message::CopyWithSourceCheck,
+    Heartbeat::MergeImpl
+};
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*Heartbeat::GetClassData() const { return &_class_data_; }
+
+
+void Heartbeat::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg) {
+  auto* const _this = static_cast<Heartbeat*>(&to_msg);
+  auto& from = static_cast<const Heartbeat&>(from_msg);
+  // @@protoc_insertion_point(class_specific_merge_from_start:rov.telemetry.Heartbeat)
+  GOOGLE_DCHECK_NE(&from, _this);
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  if (!from._internal_node().empty()) {
+    _this->_internal_set_node(from._internal_node());
+  }
+  if (!from._internal_status().empty()) {
+    _this->_internal_set_status(from._internal_status());
+  }
+  if (!from._internal_location().empty()) {
+    _this->_internal_set_location(from._internal_location());
+  }
+  if (from._internal_timestamp_us() != 0) {
+    _this->_internal_set_timestamp_us(from._internal_timestamp_us());
+  }
+  if (from._internal_connected_controllers() != 0) {
+    _this->_internal_set_connected_controllers(from._internal_connected_controllers());
+  }
+  _this->_internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+}
+
+void Heartbeat::CopyFrom(const Heartbeat& from) {
+// @@protoc_insertion_point(class_specific_copy_from_start:rov.telemetry.Heartbeat)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool Heartbeat::IsInitialized() const {
+  return true;
+}
+
+void Heartbeat::InternalSwap(Heartbeat* other) {
+  using std::swap;
+  auto* lhs_arena = GetArenaForAllocation();
+  auto* rhs_arena = other->GetArenaForAllocation();
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::InternalSwap(
+      &_impl_.node_, lhs_arena,
+      &other->_impl_.node_, rhs_arena
+  );
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::InternalSwap(
+      &_impl_.status_, lhs_arena,
+      &other->_impl_.status_, rhs_arena
+  );
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::InternalSwap(
+      &_impl_.location_, lhs_arena,
+      &other->_impl_.location_, rhs_arena
+  );
+  ::PROTOBUF_NAMESPACE_ID::internal::memswap<
+      PROTOBUF_FIELD_OFFSET(Heartbeat, _impl_.connected_controllers_)
+      + sizeof(Heartbeat::_impl_.connected_controllers_)
+      - PROTOBUF_FIELD_OFFSET(Heartbeat, _impl_.timestamp_us_)>(
+          reinterpret_cast<char*>(&_impl_.timestamp_us_),
+          reinterpret_cast<char*>(&other->_impl_.timestamp_us_));
+}
+
+::PROTOBUF_NAMESPACE_ID::Metadata Heartbeat::GetMetadata() const {
+  return ::_pbi::AssignDescriptors(
+      &descriptor_table_telemetry_2eproto_getter, &descriptor_table_telemetry_2eproto_once,
+      file_level_metadata_telemetry_2eproto[3]);
+}
+
+// ===================================================================
+
+class ControllerMapping::_Internal {
+ public:
+};
+
+ControllerMapping::ControllerMapping(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                         bool is_message_owned)
+  : ::PROTOBUF_NAMESPACE_ID::Message(arena, is_message_owned) {
+  SharedCtor(arena, is_message_owned);
+  // @@protoc_insertion_point(arena_constructor:rov.telemetry.ControllerMapping)
+}
+ControllerMapping::ControllerMapping(const ControllerMapping& from)
+  : ::PROTOBUF_NAMESPACE_ID::Message() {
+  ControllerMapping* const _this = this; (void)_this;
+  new (&_impl_) Impl_{
+      decltype(_impl_.name_){}
+    , /*decltype(_impl_._cached_size_)*/{}};
+
+  _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+  _impl_.name_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.name_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (!from._internal_name().empty()) {
+    _this->_impl_.name_.Set(from._internal_name(),
+      _this->GetArenaForAllocation());
+  }
+  // @@protoc_insertion_point(copy_constructor:rov.telemetry.ControllerMapping)
+}
+
+inline void ControllerMapping::SharedCtor(
+    ::_pb::Arena* arena, bool is_message_owned) {
+  (void)arena;
+  (void)is_message_owned;
+  new (&_impl_) Impl_{
+      decltype(_impl_.name_){}
+    , /*decltype(_impl_._cached_size_)*/{}
+  };
+  _impl_.name_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.name_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+}
+
+ControllerMapping::~ControllerMapping() {
+  // @@protoc_insertion_point(destructor:rov.telemetry.ControllerMapping)
+  if (auto *arena = _internal_metadata_.DeleteReturnArena<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>()) {
+  (void)arena;
+    return;
+  }
+  SharedDtor();
+}
+
+inline void ControllerMapping::SharedDtor() {
+  GOOGLE_DCHECK(GetArenaForAllocation() == nullptr);
+  _impl_.name_.Destroy();
+}
+
+void ControllerMapping::SetCachedSize(int size) const {
+  _impl_._cached_size_.Set(size);
+}
+
+void ControllerMapping::Clear() {
+// @@protoc_insertion_point(message_clear_start:rov.telemetry.ControllerMapping)
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  _impl_.name_.ClearToEmpty();
+  _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+}
+
+const char* ControllerMapping::_InternalParse(const char* ptr, ::_pbi::ParseContext* ctx) {
+#define CHK_(x) if (PROTOBUF_PREDICT_FALSE(!(x))) goto failure
+  while (!ctx->Done(&ptr)) {
+    uint32_t tag;
+    ptr = ::_pbi::ReadTag(ptr, &tag);
+    switch (tag >> 3) {
+      // string name = 1;
+      case 1:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 10)) {
+          auto str = _internal_mutable_name();
+          ptr = ::_pbi::InlineGreedyStringParser(str, ptr, ctx);
+          CHK_(ptr);
+          CHK_(::_pbi::VerifyUTF8(str, "rov.telemetry.ControllerMapping.name"));
+        } else
+          goto handle_unusual;
+        continue;
+      default:
+        goto handle_unusual;
+    }  // switch
+  handle_unusual:
+    if ((tag == 0) || ((tag & 7) == 4)) {
+      CHK_(ptr);
+      ctx->SetLastTag(tag);
+      goto message_done;
+    }
+    ptr = UnknownFieldParse(
+        tag,
+        _internal_metadata_.mutable_unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(),
+        ptr, ctx);
+    CHK_(ptr != nullptr);
+  }  // while
+message_done:
+  return ptr;
+failure:
+  ptr = nullptr;
+  goto message_done;
+#undef CHK_
+}
+
+uint8_t* ControllerMapping::_InternalSerialize(
+    uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const {
+  // @@protoc_insertion_point(serialize_to_array_start:rov.telemetry.ControllerMapping)
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  // string name = 1;
+  if (!this->_internal_name().empty()) {
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
+      this->_internal_name().data(), static_cast<int>(this->_internal_name().length()),
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE,
+      "rov.telemetry.ControllerMapping.name");
+    target = stream->WriteStringMaybeAliased(
+        1, this->_internal_name(), target);
+  }
+
+  if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
+    target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+        _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:rov.telemetry.ControllerMapping)
+  return target;
+}
+
+size_t ControllerMapping::ByteSizeLong() const {
+// @@protoc_insertion_point(message_byte_size_start:rov.telemetry.ControllerMapping)
+  size_t total_size = 0;
+
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  // string name = 1;
+  if (!this->_internal_name().empty()) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
+        this->_internal_name());
+  }
+
+  return MaybeComputeUnknownFieldsSize(total_size, &_impl_._cached_size_);
+}
+
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData ControllerMapping::_class_data_ = {
+    ::PROTOBUF_NAMESPACE_ID::Message::CopyWithSourceCheck,
+    ControllerMapping::MergeImpl
+};
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*ControllerMapping::GetClassData() const { return &_class_data_; }
+
+
+void ControllerMapping::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg) {
+  auto* const _this = static_cast<ControllerMapping*>(&to_msg);
+  auto& from = static_cast<const ControllerMapping&>(from_msg);
+  // @@protoc_insertion_point(class_specific_merge_from_start:rov.telemetry.ControllerMapping)
+  GOOGLE_DCHECK_NE(&from, _this);
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  if (!from._internal_name().empty()) {
+    _this->_internal_set_name(from._internal_name());
+  }
+  _this->_internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+}
+
+void ControllerMapping::CopyFrom(const ControllerMapping& from) {
+// @@protoc_insertion_point(class_specific_copy_from_start:rov.telemetry.ControllerMapping)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool ControllerMapping::IsInitialized() const {
+  return true;
+}
+
+void ControllerMapping::InternalSwap(ControllerMapping* other) {
+  using std::swap;
+  auto* lhs_arena = GetArenaForAllocation();
+  auto* rhs_arena = other->GetArenaForAllocation();
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::InternalSwap(
+      &_impl_.name_, lhs_arena,
+      &other->_impl_.name_, rhs_arena
+  );
+}
+
+::PROTOBUF_NAMESPACE_ID::Metadata ControllerMapping::GetMetadata() const {
+  return ::_pbi::AssignDescriptors(
+      &descriptor_table_telemetry_2eproto_getter, &descriptor_table_telemetry_2eproto_once,
+      file_level_metadata_telemetry_2eproto[4]);
 }
 
 // ===================================================================
@@ -1219,7 +1947,7 @@ test::test(const test& from)
     _impl_.msg_.Set("", GetArenaForAllocation());
   #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
   if (!from._internal_msg().empty()) {
-    _this->_impl_.msg_.Set(from._internal_msg(), 
+    _this->_impl_.msg_.Set(from._internal_msg(),
       _this->GetArenaForAllocation());
   }
   // @@protoc_insertion_point(copy_constructor:rov.telemetry.test)
@@ -1394,7 +2122,7 @@ void test::InternalSwap(test* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata test::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_telemetry_2eproto_getter, &descriptor_table_telemetry_2eproto_once,
-      file_level_metadata_telemetry_2eproto[3]);
+      file_level_metadata_telemetry_2eproto[5]);
 }
 
 // @@protoc_insertion_point(namespace_scope)
@@ -1412,6 +2140,14 @@ Arena::CreateMaybeMessage< ::rov::telemetry::SensorData >(Arena* arena) {
 template<> PROTOBUF_NOINLINE ::rov::telemetry::JoystickCommand*
 Arena::CreateMaybeMessage< ::rov::telemetry::JoystickCommand >(Arena* arena) {
   return Arena::CreateMessageInternal< ::rov::telemetry::JoystickCommand >(arena);
+}
+template<> PROTOBUF_NOINLINE ::rov::telemetry::Heartbeat*
+Arena::CreateMaybeMessage< ::rov::telemetry::Heartbeat >(Arena* arena) {
+  return Arena::CreateMessageInternal< ::rov::telemetry::Heartbeat >(arena);
+}
+template<> PROTOBUF_NOINLINE ::rov::telemetry::ControllerMapping*
+Arena::CreateMaybeMessage< ::rov::telemetry::ControllerMapping >(Arena* arena) {
+  return Arena::CreateMessageInternal< ::rov::telemetry::ControllerMapping >(arena);
 }
 template<> PROTOBUF_NOINLINE ::rov::telemetry::test*
 Arena::CreateMaybeMessage< ::rov::telemetry::test >(Arena* arena) {

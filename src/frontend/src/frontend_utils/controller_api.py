@@ -1,14 +1,19 @@
 import os
 import json
+from pathlib import Path
 from flask import jsonify, request
+
+from src.zmq.python.controller.mapping import validate_mapping
 
 
 class ControllerRoutes:
     def __init__(self, app, logger):
         self.app = app
         self.logger = logger
-        self.config_file = os.path.join(
-            os.getcwd(), "ros", "controller", "src", "mappings.json"
+        project_root = Path(__file__).resolve().parents[4]
+        self.config_file = os.getenv(
+            "CONTROLLER_MAPPING_FILE",
+            str(project_root / "src" / "zmq" / "python" / "controller" / "mappings.json"),
         )
         self.register_routes()
 
@@ -36,11 +41,13 @@ class ControllerRoutes:
 
     def save_config(self, mapping):
         """Save controller mapping to file"""
-        pass
-        self.logger.info(f"Saving configs: {mapping}")
         os.makedirs(os.path.dirname(self.config_file), exist_ok=True)
-        with open(self.config_file, "w") as f:
+        temporary_file = f"{self.config_file}.tmp"
+        with open(temporary_file, "w", encoding="utf-8") as f:
             json.dump(mapping, f, indent=2)
+            f.write("\n")
+        os.replace(temporary_file, self.config_file)
+        self.logger.info("Saved controller mappings to %s", self.config_file)
 
     def register_routes(self):
         """Register all controller-related routes with the Flask app"""
@@ -69,10 +76,16 @@ class ControllerRoutes:
         def update_config(config_name):
             """Update controller button configurations"""
             configs = self.load_configs()
-            new_config = request.json
+            new_config = request.get_json(silent=True)
+            if not isinstance(new_config, dict):
+                return jsonify({"error": "Configuration must be a JSON object"}), 400
+            try:
+                validate_mapping(new_config)
+            except ValueError as exc:
+                return jsonify({"error": str(exc)}), 400
             configs[config_name] = new_config
             self.save_config(configs)
-            self.logger.info(f"Updated config for {config_name}: {new_config}")
+            self.logger.info("Updated controller mapping %s", config_name)
             return jsonify({"message": "Config updated successfully"}), 200
 
         @self.app.route("/api/controller/configs/<config_name>", methods=["DELETE"])

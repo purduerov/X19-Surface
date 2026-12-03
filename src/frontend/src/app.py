@@ -4,7 +4,12 @@
 import os
 import sys
 import signal
+import json
 import threading
+import queue
+import logging
+import time
+from pathlib import Path
 
 # External imports
 from flask import Flask, render_template, request, redirect, url_for
@@ -12,15 +17,12 @@ from flask_socketio import SocketIO
 from flask_cors import CORS
 from dotenv import load_dotenv
 
-# TODO: fix local imports as we go through each route
+REPO_ROOT = Path(__file__).resolve().parents[3]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+load_dotenv(dotenv_path=REPO_ROOT / ".env")
 
-# Local imports
-# from utils.heartbeat_helper import HeartbeatHelper
-# from frontend_utils.frontend_handler import handle_frontend_event
-# from frontend_utils.log_helper import LogHelper
-# from frontend_utils.recording_api import RecordingRoutes  # Import the new module
-# from frontend_utils.controller_api import ControllerRoutes  # Import the new module
-# from frontend_utils.photo_api import PhotoButton
+from frontend_utils.controller_api import ControllerRoutes
 
 class Frontend:
     def __init__(self):
@@ -31,7 +33,6 @@ class Frontend:
         # Add a secret key for the session
         self.app.secret_key = os.getenv("FLASK_SECRET_KEY", os.urandom(24).hex())
         self.socketio = SocketIO(self.app)
-        load_dotenv(dotenv_path=os.path.join(os.getcwd(), ".env"))
 
         # Get camera URLs from environment variables or use MediaMTX WebRTC defaults
         self.camera_urls = {
@@ -51,26 +52,74 @@ class Frontend:
             "camera4": "rtsp://127.0.0.1:8554/camera_4"
         }        
 
+        self.logger = logging.getLogger("x19.frontend")
+        self.controller_routes = ControllerRoutes(self.app, self.logger)
+        self.mapping_update_queue = queue.Queue()
 
         ### ----- ROUTE SETUP ----- ###
         self.setup_routes()
-        # self.photo_button = PhotoButton(
-        #     self.app,
-        #     self.camera_rtsp_urls
-        # )
-        # self.recording_routes = RecordingRoutes(self.app)
-        # self.controller_routes = ControllerRoutes(self.app)
 
         ### ----- SOCKETIO SETUP ----- ###
         self.setup_socketio_events()
 
         ### ----- START SERVICES ----- ###
+        self.mapping_publisher_thread = threading.Thread(
+            target=self.publish_mapping_updates, daemon=True
+        )
+        self.mapping_publisher_thread.start()
+
         # Start flask
         self.flask_thread = threading.Thread(target=self.run_flask)
         self.flask_thread.start()
 
         # Setup publishers
         self.final_thrust_pub = None
+
+    def publish_mapping_updates(self):
+        import zmq
+        from src.zmq.protocols.python import telemetry_pb2
+        from src.zmq.python.messaging import Publisher
+
+        address = os.getenv(
+            "CONTROLLER_MAPPING_PUB_ADDRESS", "tcp://127.0.0.1:5562"
+        )
+        try:
+            publisher = Publisher(address, "controller_mapping", bind=False)
+        except zmq.ZMQError as exc:
+            self.logger.exception("Could not connect mapping publisher to %s: %s", address, exc)
+            return
+
+        try:
+            while True:
+                mapping_name = self.mapping_update_queue.get()
+                message = telemetry_pb2.ControllerMapping(name=mapping_name)
+                for _ in range(3):
+                    publisher.publish(message)
+                    time.sleep(0.1)
+        except zmq.ZMQError:
+            self.logger.exception("Controller mapping publisher stopped unexpectedly")
+        finally:
+            publisher.close()
+
+    def handle_controller_mapping(self, data):
+        try:
+            mapping_data = json.loads(data) if isinstance(data, str) else data
+        except json.JSONDecodeError as exc:
+            self.logger.warning("Invalid controller mapping event: %s", exc)
+            return
+
+        mapping_name = mapping_data.get("name") if isinstance(mapping_data, dict) else None
+        if not isinstance(mapping_name, str) or not mapping_name:
+            self.logger.warning("Controller mapping event has no valid name")
+            return
+
+        if mapping_name not in self.controller_routes.load_configs():
+            self.logger.warning("Requested controller mapping does not exist: %s", mapping_name)
+            return
+
+        self.mapping_update_queue.put(mapping_name)
+        self.socketio.emit("active-mapping-update", {"name": mapping_name})
+        self.logger.info("Queued controller mapping update: %s", mapping_name)
 
     def run_flask(self):
         port = int(os.getenv("FLASK_PORT", 5013))
@@ -150,9 +199,10 @@ class Frontend:
         @self.socketio.on("*")  # Using '*' to catch all events
         def handle_all_events(event, data=None):
             # Handle frontend events
-            if event.startswith("frontend-"):
-                # Handle the event
-                handle_frontend_event(self, event, data)
+            if event == "frontend-updateControllerMapping":
+                self.handle_controller_mapping(data)
+            elif event.startswith("frontend-"):
+                self.logger.warning("Ignoring unsupported frontend event: %s", event)
 
             # Silently handle log-related events
             elif event.startswith("request_logs") or event.startswith("clear_logs"):
