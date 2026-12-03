@@ -29,6 +29,23 @@ message JoystickCommand {
   float yaw = 7;       // -1.0 to 1.0 (heading)
 }
 
+// Positions of each thruster
+message ThrusterMap { 
+    float thrusterPositionx = 1; 
+    float thrusterPositiony = 2;
+    float thrusterPositionz = 3;
+}
+
+// Defining all thruster orientations/directions
+message ThrusterOrientation {
+    float forward = 2;   // -1.0 to 1.0 (surge)
+    float strafe = 3;    // -1.0 to 1.0 (sway)
+    float vertical = 4;  // -1.0 to 1.0 (heave)
+    float pitch = 5;     // -1.0 to 1.0
+    float roll = 6;      // -1.0 to 1.0
+    float yaw = 7;       // -1.0 to 1.0 (heading)
+}
+
 // testing message
 message test {
   string msg = 1;

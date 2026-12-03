@@ -73,6 +73,39 @@ struct JoystickCommandDefaultTypeInternal {
   };
 };
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 JoystickCommandDefaultTypeInternal _JoystickCommand_default_instance_;
+PROTOBUF_CONSTEXPR ThrusterMap::ThrusterMap(
+    ::_pbi::ConstantInitialized): _impl_{
+    /*decltype(_impl_.thrusterpositionx_)*/0
+  , /*decltype(_impl_.thrusterpositiony_)*/0
+  , /*decltype(_impl_.thrusterpositionz_)*/0
+  , /*decltype(_impl_._cached_size_)*/{}} {}
+struct ThrusterMapDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR ThrusterMapDefaultTypeInternal()
+      : _instance(::_pbi::ConstantInitialized{}) {}
+  ~ThrusterMapDefaultTypeInternal() {}
+  union {
+    ThrusterMap _instance;
+  };
+};
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 ThrusterMapDefaultTypeInternal _ThrusterMap_default_instance_;
+PROTOBUF_CONSTEXPR ThrusterOrientation::ThrusterOrientation(
+    ::_pbi::ConstantInitialized): _impl_{
+    /*decltype(_impl_.forward_)*/0
+  , /*decltype(_impl_.strafe_)*/0
+  , /*decltype(_impl_.vertical_)*/0
+  , /*decltype(_impl_.pitch_)*/0
+  , /*decltype(_impl_.roll_)*/0
+  , /*decltype(_impl_.yaw_)*/0
+  , /*decltype(_impl_._cached_size_)*/{}} {}
+struct ThrusterOrientationDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR ThrusterOrientationDefaultTypeInternal()
+      : _instance(::_pbi::ConstantInitialized{}) {}
+  ~ThrusterOrientationDefaultTypeInternal() {}
+  union {
+    ThrusterOrientation _instance;
+  };
+};
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 ThrusterOrientationDefaultTypeInternal _ThrusterOrientation_default_instance_;
 PROTOBUF_CONSTEXPR test::test(
     ::_pbi::ConstantInitialized): _impl_{
     /*decltype(_impl_.msg_)*/{&::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized{}}
@@ -88,7 +121,7 @@ struct testDefaultTypeInternal {
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 testDefaultTypeInternal _test_default_instance_;
 }  // namespace telemetry
 }  // namespace rov
-static ::_pb::Metadata file_level_metadata_telemetry_2eproto[4];
+static ::_pb::Metadata file_level_metadata_telemetry_2eproto[6];
 static constexpr ::_pb::EnumDescriptor const** file_level_enum_descriptors_telemetry_2eproto = nullptr;
 static constexpr ::_pb::ServiceDescriptor const** file_level_service_descriptors_telemetry_2eproto = nullptr;
 
@@ -127,6 +160,27 @@ const uint32_t TableStruct_telemetry_2eproto::offsets[] PROTOBUF_SECTION_VARIABL
   PROTOBUF_FIELD_OFFSET(::rov::telemetry::JoystickCommand, _impl_.roll_),
   PROTOBUF_FIELD_OFFSET(::rov::telemetry::JoystickCommand, _impl_.yaw_),
   ~0u,  // no _has_bits_
+  PROTOBUF_FIELD_OFFSET(::rov::telemetry::ThrusterMap, _internal_metadata_),
+  ~0u,  // no _extensions_
+  ~0u,  // no _oneof_case_
+  ~0u,  // no _weak_field_map_
+  ~0u,  // no _inlined_string_donated_
+  PROTOBUF_FIELD_OFFSET(::rov::telemetry::ThrusterMap, _impl_.thrusterpositionx_),
+  PROTOBUF_FIELD_OFFSET(::rov::telemetry::ThrusterMap, _impl_.thrusterpositiony_),
+  PROTOBUF_FIELD_OFFSET(::rov::telemetry::ThrusterMap, _impl_.thrusterpositionz_),
+  ~0u,  // no _has_bits_
+  PROTOBUF_FIELD_OFFSET(::rov::telemetry::ThrusterOrientation, _internal_metadata_),
+  ~0u,  // no _extensions_
+  ~0u,  // no _oneof_case_
+  ~0u,  // no _weak_field_map_
+  ~0u,  // no _inlined_string_donated_
+  PROTOBUF_FIELD_OFFSET(::rov::telemetry::ThrusterOrientation, _impl_.forward_),
+  PROTOBUF_FIELD_OFFSET(::rov::telemetry::ThrusterOrientation, _impl_.strafe_),
+  PROTOBUF_FIELD_OFFSET(::rov::telemetry::ThrusterOrientation, _impl_.vertical_),
+  PROTOBUF_FIELD_OFFSET(::rov::telemetry::ThrusterOrientation, _impl_.pitch_),
+  PROTOBUF_FIELD_OFFSET(::rov::telemetry::ThrusterOrientation, _impl_.roll_),
+  PROTOBUF_FIELD_OFFSET(::rov::telemetry::ThrusterOrientation, _impl_.yaw_),
+  ~0u,  // no _has_bits_
   PROTOBUF_FIELD_OFFSET(::rov::telemetry::test, _internal_metadata_),
   ~0u,  // no _extensions_
   ~0u,  // no _oneof_case_
@@ -138,13 +192,17 @@ static const ::_pbi::MigrationSchema schemas[] PROTOBUF_SECTION_VARIABLE(protode
   { 0, -1, -1, sizeof(::rov::telemetry::Vector3D)},
   { 9, -1, -1, sizeof(::rov::telemetry::SensorData)},
   { 20, -1, -1, sizeof(::rov::telemetry::JoystickCommand)},
-  { 33, -1, -1, sizeof(::rov::telemetry::test)},
+  { 33, -1, -1, sizeof(::rov::telemetry::ThrusterMap)},
+  { 42, -1, -1, sizeof(::rov::telemetry::ThrusterOrientation)},
+  { 54, -1, -1, sizeof(::rov::telemetry::test)},
 };
 
 static const ::_pb::Message* const file_default_instances[] = {
   &::rov::telemetry::_Vector3D_default_instance_._instance,
   &::rov::telemetry::_SensorData_default_instance_._instance,
   &::rov::telemetry::_JoystickCommand_default_instance_._instance,
+  &::rov::telemetry::_ThrusterMap_default_instance_._instance,
+  &::rov::telemetry::_ThrusterOrientation_default_instance_._instance,
   &::rov::telemetry::_test_default_instance_._instance,
 };
 
@@ -158,14 +216,19 @@ const char descriptor_table_protodef_telemetry_2eproto[] PROTOBUF_SECTION_VARIAB
   "re\030\005 \001(\002\"\204\001\n\017JoystickCommand\022\024\n\014timestam"
   "p_us\030\001 \001(\004\022\017\n\007forward\030\002 \001(\002\022\016\n\006strafe\030\003 "
   "\001(\002\022\020\n\010vertical\030\004 \001(\002\022\r\n\005pitch\030\005 \001(\002\022\014\n\004"
-  "roll\030\006 \001(\002\022\013\n\003yaw\030\007 \001(\002\"\023\n\004test\022\013\n\003msg\030\001"
-  " \001(\tb\006proto3"
+  "roll\030\006 \001(\002\022\013\n\003yaw\030\007 \001(\002\"^\n\013ThrusterMap\022\031"
+  "\n\021thrusterPositionx\030\001 \001(\002\022\031\n\021thrusterPos"
+  "itiony\030\002 \001(\002\022\031\n\021thrusterPositionz\030\003 \001(\002\""
+  "r\n\023ThrusterOrientation\022\017\n\007forward\030\002 \001(\002\022"
+  "\016\n\006strafe\030\003 \001(\002\022\020\n\010vertical\030\004 \001(\002\022\r\n\005pit"
+  "ch\030\005 \001(\002\022\014\n\004roll\030\006 \001(\002\022\013\n\003yaw\030\007 \001(\002\"\023\n\004t"
+  "est\022\013\n\003msg\030\001 \001(\tb\006proto3"
   ;
 static ::_pbi::once_flag descriptor_table_telemetry_2eproto_once;
 const ::_pbi::DescriptorTable descriptor_table_telemetry_2eproto = {
-    false, false, 412, descriptor_table_protodef_telemetry_2eproto,
+    false, false, 624, descriptor_table_protodef_telemetry_2eproto,
     "telemetry.proto",
-    &descriptor_table_telemetry_2eproto_once, nullptr, 0, 4,
+    &descriptor_table_telemetry_2eproto_once, nullptr, 0, 6,
     schemas, file_default_instances, TableStruct_telemetry_2eproto::offsets,
     file_level_metadata_telemetry_2eproto, file_level_enum_descriptors_telemetry_2eproto,
     file_level_service_descriptors_telemetry_2eproto,
@@ -1196,6 +1259,656 @@ void JoystickCommand::InternalSwap(JoystickCommand* other) {
 
 // ===================================================================
 
+class ThrusterMap::_Internal {
+ public:
+};
+
+ThrusterMap::ThrusterMap(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                         bool is_message_owned)
+  : ::PROTOBUF_NAMESPACE_ID::Message(arena, is_message_owned) {
+  SharedCtor(arena, is_message_owned);
+  // @@protoc_insertion_point(arena_constructor:rov.telemetry.ThrusterMap)
+}
+ThrusterMap::ThrusterMap(const ThrusterMap& from)
+  : ::PROTOBUF_NAMESPACE_ID::Message() {
+  ThrusterMap* const _this = this; (void)_this;
+  new (&_impl_) Impl_{
+      decltype(_impl_.thrusterpositionx_){}
+    , decltype(_impl_.thrusterpositiony_){}
+    , decltype(_impl_.thrusterpositionz_){}
+    , /*decltype(_impl_._cached_size_)*/{}};
+
+  _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+  ::memcpy(&_impl_.thrusterpositionx_, &from._impl_.thrusterpositionx_,
+    static_cast<size_t>(reinterpret_cast<char*>(&_impl_.thrusterpositionz_) -
+    reinterpret_cast<char*>(&_impl_.thrusterpositionx_)) + sizeof(_impl_.thrusterpositionz_));
+  // @@protoc_insertion_point(copy_constructor:rov.telemetry.ThrusterMap)
+}
+
+inline void ThrusterMap::SharedCtor(
+    ::_pb::Arena* arena, bool is_message_owned) {
+  (void)arena;
+  (void)is_message_owned;
+  new (&_impl_) Impl_{
+      decltype(_impl_.thrusterpositionx_){0}
+    , decltype(_impl_.thrusterpositiony_){0}
+    , decltype(_impl_.thrusterpositionz_){0}
+    , /*decltype(_impl_._cached_size_)*/{}
+  };
+}
+
+ThrusterMap::~ThrusterMap() {
+  // @@protoc_insertion_point(destructor:rov.telemetry.ThrusterMap)
+  if (auto *arena = _internal_metadata_.DeleteReturnArena<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>()) {
+  (void)arena;
+    return;
+  }
+  SharedDtor();
+}
+
+inline void ThrusterMap::SharedDtor() {
+  GOOGLE_DCHECK(GetArenaForAllocation() == nullptr);
+}
+
+void ThrusterMap::SetCachedSize(int size) const {
+  _impl_._cached_size_.Set(size);
+}
+
+void ThrusterMap::Clear() {
+// @@protoc_insertion_point(message_clear_start:rov.telemetry.ThrusterMap)
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  ::memset(&_impl_.thrusterpositionx_, 0, static_cast<size_t>(
+      reinterpret_cast<char*>(&_impl_.thrusterpositionz_) -
+      reinterpret_cast<char*>(&_impl_.thrusterpositionx_)) + sizeof(_impl_.thrusterpositionz_));
+  _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+}
+
+const char* ThrusterMap::_InternalParse(const char* ptr, ::_pbi::ParseContext* ctx) {
+#define CHK_(x) if (PROTOBUF_PREDICT_FALSE(!(x))) goto failure
+  while (!ctx->Done(&ptr)) {
+    uint32_t tag;
+    ptr = ::_pbi::ReadTag(ptr, &tag);
+    switch (tag >> 3) {
+      // float thrusterPositionx = 1;
+      case 1:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 13)) {
+          _impl_.thrusterpositionx_ = ::PROTOBUF_NAMESPACE_ID::internal::UnalignedLoad<float>(ptr);
+          ptr += sizeof(float);
+        } else
+          goto handle_unusual;
+        continue;
+      // float thrusterPositiony = 2;
+      case 2:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 21)) {
+          _impl_.thrusterpositiony_ = ::PROTOBUF_NAMESPACE_ID::internal::UnalignedLoad<float>(ptr);
+          ptr += sizeof(float);
+        } else
+          goto handle_unusual;
+        continue;
+      // float thrusterPositionz = 3;
+      case 3:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 29)) {
+          _impl_.thrusterpositionz_ = ::PROTOBUF_NAMESPACE_ID::internal::UnalignedLoad<float>(ptr);
+          ptr += sizeof(float);
+        } else
+          goto handle_unusual;
+        continue;
+      default:
+        goto handle_unusual;
+    }  // switch
+  handle_unusual:
+    if ((tag == 0) || ((tag & 7) == 4)) {
+      CHK_(ptr);
+      ctx->SetLastTag(tag);
+      goto message_done;
+    }
+    ptr = UnknownFieldParse(
+        tag,
+        _internal_metadata_.mutable_unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(),
+        ptr, ctx);
+    CHK_(ptr != nullptr);
+  }  // while
+message_done:
+  return ptr;
+failure:
+  ptr = nullptr;
+  goto message_done;
+#undef CHK_
+}
+
+uint8_t* ThrusterMap::_InternalSerialize(
+    uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const {
+  // @@protoc_insertion_point(serialize_to_array_start:rov.telemetry.ThrusterMap)
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  // float thrusterPositionx = 1;
+  static_assert(sizeof(uint32_t) == sizeof(float), "Code assumes uint32_t and float are the same size.");
+  float tmp_thrusterpositionx = this->_internal_thrusterpositionx();
+  uint32_t raw_thrusterpositionx;
+  memcpy(&raw_thrusterpositionx, &tmp_thrusterpositionx, sizeof(tmp_thrusterpositionx));
+  if (raw_thrusterpositionx != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(1, this->_internal_thrusterpositionx(), target);
+  }
+
+  // float thrusterPositiony = 2;
+  static_assert(sizeof(uint32_t) == sizeof(float), "Code assumes uint32_t and float are the same size.");
+  float tmp_thrusterpositiony = this->_internal_thrusterpositiony();
+  uint32_t raw_thrusterpositiony;
+  memcpy(&raw_thrusterpositiony, &tmp_thrusterpositiony, sizeof(tmp_thrusterpositiony));
+  if (raw_thrusterpositiony != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(2, this->_internal_thrusterpositiony(), target);
+  }
+
+  // float thrusterPositionz = 3;
+  static_assert(sizeof(uint32_t) == sizeof(float), "Code assumes uint32_t and float are the same size.");
+  float tmp_thrusterpositionz = this->_internal_thrusterpositionz();
+  uint32_t raw_thrusterpositionz;
+  memcpy(&raw_thrusterpositionz, &tmp_thrusterpositionz, sizeof(tmp_thrusterpositionz));
+  if (raw_thrusterpositionz != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(3, this->_internal_thrusterpositionz(), target);
+  }
+
+  if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
+    target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+        _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:rov.telemetry.ThrusterMap)
+  return target;
+}
+
+size_t ThrusterMap::ByteSizeLong() const {
+// @@protoc_insertion_point(message_byte_size_start:rov.telemetry.ThrusterMap)
+  size_t total_size = 0;
+
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  // float thrusterPositionx = 1;
+  static_assert(sizeof(uint32_t) == sizeof(float), "Code assumes uint32_t and float are the same size.");
+  float tmp_thrusterpositionx = this->_internal_thrusterpositionx();
+  uint32_t raw_thrusterpositionx;
+  memcpy(&raw_thrusterpositionx, &tmp_thrusterpositionx, sizeof(tmp_thrusterpositionx));
+  if (raw_thrusterpositionx != 0) {
+    total_size += 1 + 4;
+  }
+
+  // float thrusterPositiony = 2;
+  static_assert(sizeof(uint32_t) == sizeof(float), "Code assumes uint32_t and float are the same size.");
+  float tmp_thrusterpositiony = this->_internal_thrusterpositiony();
+  uint32_t raw_thrusterpositiony;
+  memcpy(&raw_thrusterpositiony, &tmp_thrusterpositiony, sizeof(tmp_thrusterpositiony));
+  if (raw_thrusterpositiony != 0) {
+    total_size += 1 + 4;
+  }
+
+  // float thrusterPositionz = 3;
+  static_assert(sizeof(uint32_t) == sizeof(float), "Code assumes uint32_t and float are the same size.");
+  float tmp_thrusterpositionz = this->_internal_thrusterpositionz();
+  uint32_t raw_thrusterpositionz;
+  memcpy(&raw_thrusterpositionz, &tmp_thrusterpositionz, sizeof(tmp_thrusterpositionz));
+  if (raw_thrusterpositionz != 0) {
+    total_size += 1 + 4;
+  }
+
+  return MaybeComputeUnknownFieldsSize(total_size, &_impl_._cached_size_);
+}
+
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData ThrusterMap::_class_data_ = {
+    ::PROTOBUF_NAMESPACE_ID::Message::CopyWithSourceCheck,
+    ThrusterMap::MergeImpl
+};
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*ThrusterMap::GetClassData() const { return &_class_data_; }
+
+
+void ThrusterMap::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg) {
+  auto* const _this = static_cast<ThrusterMap*>(&to_msg);
+  auto& from = static_cast<const ThrusterMap&>(from_msg);
+  // @@protoc_insertion_point(class_specific_merge_from_start:rov.telemetry.ThrusterMap)
+  GOOGLE_DCHECK_NE(&from, _this);
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  static_assert(sizeof(uint32_t) == sizeof(float), "Code assumes uint32_t and float are the same size.");
+  float tmp_thrusterpositionx = from._internal_thrusterpositionx();
+  uint32_t raw_thrusterpositionx;
+  memcpy(&raw_thrusterpositionx, &tmp_thrusterpositionx, sizeof(tmp_thrusterpositionx));
+  if (raw_thrusterpositionx != 0) {
+    _this->_internal_set_thrusterpositionx(from._internal_thrusterpositionx());
+  }
+  static_assert(sizeof(uint32_t) == sizeof(float), "Code assumes uint32_t and float are the same size.");
+  float tmp_thrusterpositiony = from._internal_thrusterpositiony();
+  uint32_t raw_thrusterpositiony;
+  memcpy(&raw_thrusterpositiony, &tmp_thrusterpositiony, sizeof(tmp_thrusterpositiony));
+  if (raw_thrusterpositiony != 0) {
+    _this->_internal_set_thrusterpositiony(from._internal_thrusterpositiony());
+  }
+  static_assert(sizeof(uint32_t) == sizeof(float), "Code assumes uint32_t and float are the same size.");
+  float tmp_thrusterpositionz = from._internal_thrusterpositionz();
+  uint32_t raw_thrusterpositionz;
+  memcpy(&raw_thrusterpositionz, &tmp_thrusterpositionz, sizeof(tmp_thrusterpositionz));
+  if (raw_thrusterpositionz != 0) {
+    _this->_internal_set_thrusterpositionz(from._internal_thrusterpositionz());
+  }
+  _this->_internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+}
+
+void ThrusterMap::CopyFrom(const ThrusterMap& from) {
+// @@protoc_insertion_point(class_specific_copy_from_start:rov.telemetry.ThrusterMap)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool ThrusterMap::IsInitialized() const {
+  return true;
+}
+
+void ThrusterMap::InternalSwap(ThrusterMap* other) {
+  using std::swap;
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  ::PROTOBUF_NAMESPACE_ID::internal::memswap<
+      PROTOBUF_FIELD_OFFSET(ThrusterMap, _impl_.thrusterpositionz_)
+      + sizeof(ThrusterMap::_impl_.thrusterpositionz_)
+      - PROTOBUF_FIELD_OFFSET(ThrusterMap, _impl_.thrusterpositionx_)>(
+          reinterpret_cast<char*>(&_impl_.thrusterpositionx_),
+          reinterpret_cast<char*>(&other->_impl_.thrusterpositionx_));
+}
+
+::PROTOBUF_NAMESPACE_ID::Metadata ThrusterMap::GetMetadata() const {
+  return ::_pbi::AssignDescriptors(
+      &descriptor_table_telemetry_2eproto_getter, &descriptor_table_telemetry_2eproto_once,
+      file_level_metadata_telemetry_2eproto[3]);
+}
+
+// ===================================================================
+
+class ThrusterOrientation::_Internal {
+ public:
+};
+
+ThrusterOrientation::ThrusterOrientation(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                         bool is_message_owned)
+  : ::PROTOBUF_NAMESPACE_ID::Message(arena, is_message_owned) {
+  SharedCtor(arena, is_message_owned);
+  // @@protoc_insertion_point(arena_constructor:rov.telemetry.ThrusterOrientation)
+}
+ThrusterOrientation::ThrusterOrientation(const ThrusterOrientation& from)
+  : ::PROTOBUF_NAMESPACE_ID::Message() {
+  ThrusterOrientation* const _this = this; (void)_this;
+  new (&_impl_) Impl_{
+      decltype(_impl_.forward_){}
+    , decltype(_impl_.strafe_){}
+    , decltype(_impl_.vertical_){}
+    , decltype(_impl_.pitch_){}
+    , decltype(_impl_.roll_){}
+    , decltype(_impl_.yaw_){}
+    , /*decltype(_impl_._cached_size_)*/{}};
+
+  _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+  ::memcpy(&_impl_.forward_, &from._impl_.forward_,
+    static_cast<size_t>(reinterpret_cast<char*>(&_impl_.yaw_) -
+    reinterpret_cast<char*>(&_impl_.forward_)) + sizeof(_impl_.yaw_));
+  // @@protoc_insertion_point(copy_constructor:rov.telemetry.ThrusterOrientation)
+}
+
+inline void ThrusterOrientation::SharedCtor(
+    ::_pb::Arena* arena, bool is_message_owned) {
+  (void)arena;
+  (void)is_message_owned;
+  new (&_impl_) Impl_{
+      decltype(_impl_.forward_){0}
+    , decltype(_impl_.strafe_){0}
+    , decltype(_impl_.vertical_){0}
+    , decltype(_impl_.pitch_){0}
+    , decltype(_impl_.roll_){0}
+    , decltype(_impl_.yaw_){0}
+    , /*decltype(_impl_._cached_size_)*/{}
+  };
+}
+
+ThrusterOrientation::~ThrusterOrientation() {
+  // @@protoc_insertion_point(destructor:rov.telemetry.ThrusterOrientation)
+  if (auto *arena = _internal_metadata_.DeleteReturnArena<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>()) {
+  (void)arena;
+    return;
+  }
+  SharedDtor();
+}
+
+inline void ThrusterOrientation::SharedDtor() {
+  GOOGLE_DCHECK(GetArenaForAllocation() == nullptr);
+}
+
+void ThrusterOrientation::SetCachedSize(int size) const {
+  _impl_._cached_size_.Set(size);
+}
+
+void ThrusterOrientation::Clear() {
+// @@protoc_insertion_point(message_clear_start:rov.telemetry.ThrusterOrientation)
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  ::memset(&_impl_.forward_, 0, static_cast<size_t>(
+      reinterpret_cast<char*>(&_impl_.yaw_) -
+      reinterpret_cast<char*>(&_impl_.forward_)) + sizeof(_impl_.yaw_));
+  _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+}
+
+const char* ThrusterOrientation::_InternalParse(const char* ptr, ::_pbi::ParseContext* ctx) {
+#define CHK_(x) if (PROTOBUF_PREDICT_FALSE(!(x))) goto failure
+  while (!ctx->Done(&ptr)) {
+    uint32_t tag;
+    ptr = ::_pbi::ReadTag(ptr, &tag);
+    switch (tag >> 3) {
+      // float forward = 2;
+      case 2:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 21)) {
+          _impl_.forward_ = ::PROTOBUF_NAMESPACE_ID::internal::UnalignedLoad<float>(ptr);
+          ptr += sizeof(float);
+        } else
+          goto handle_unusual;
+        continue;
+      // float strafe = 3;
+      case 3:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 29)) {
+          _impl_.strafe_ = ::PROTOBUF_NAMESPACE_ID::internal::UnalignedLoad<float>(ptr);
+          ptr += sizeof(float);
+        } else
+          goto handle_unusual;
+        continue;
+      // float vertical = 4;
+      case 4:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 37)) {
+          _impl_.vertical_ = ::PROTOBUF_NAMESPACE_ID::internal::UnalignedLoad<float>(ptr);
+          ptr += sizeof(float);
+        } else
+          goto handle_unusual;
+        continue;
+      // float pitch = 5;
+      case 5:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 45)) {
+          _impl_.pitch_ = ::PROTOBUF_NAMESPACE_ID::internal::UnalignedLoad<float>(ptr);
+          ptr += sizeof(float);
+        } else
+          goto handle_unusual;
+        continue;
+      // float roll = 6;
+      case 6:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 53)) {
+          _impl_.roll_ = ::PROTOBUF_NAMESPACE_ID::internal::UnalignedLoad<float>(ptr);
+          ptr += sizeof(float);
+        } else
+          goto handle_unusual;
+        continue;
+      // float yaw = 7;
+      case 7:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 61)) {
+          _impl_.yaw_ = ::PROTOBUF_NAMESPACE_ID::internal::UnalignedLoad<float>(ptr);
+          ptr += sizeof(float);
+        } else
+          goto handle_unusual;
+        continue;
+      default:
+        goto handle_unusual;
+    }  // switch
+  handle_unusual:
+    if ((tag == 0) || ((tag & 7) == 4)) {
+      CHK_(ptr);
+      ctx->SetLastTag(tag);
+      goto message_done;
+    }
+    ptr = UnknownFieldParse(
+        tag,
+        _internal_metadata_.mutable_unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(),
+        ptr, ctx);
+    CHK_(ptr != nullptr);
+  }  // while
+message_done:
+  return ptr;
+failure:
+  ptr = nullptr;
+  goto message_done;
+#undef CHK_
+}
+
+uint8_t* ThrusterOrientation::_InternalSerialize(
+    uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const {
+  // @@protoc_insertion_point(serialize_to_array_start:rov.telemetry.ThrusterOrientation)
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  // float forward = 2;
+  static_assert(sizeof(uint32_t) == sizeof(float), "Code assumes uint32_t and float are the same size.");
+  float tmp_forward = this->_internal_forward();
+  uint32_t raw_forward;
+  memcpy(&raw_forward, &tmp_forward, sizeof(tmp_forward));
+  if (raw_forward != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(2, this->_internal_forward(), target);
+  }
+
+  // float strafe = 3;
+  static_assert(sizeof(uint32_t) == sizeof(float), "Code assumes uint32_t and float are the same size.");
+  float tmp_strafe = this->_internal_strafe();
+  uint32_t raw_strafe;
+  memcpy(&raw_strafe, &tmp_strafe, sizeof(tmp_strafe));
+  if (raw_strafe != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(3, this->_internal_strafe(), target);
+  }
+
+  // float vertical = 4;
+  static_assert(sizeof(uint32_t) == sizeof(float), "Code assumes uint32_t and float are the same size.");
+  float tmp_vertical = this->_internal_vertical();
+  uint32_t raw_vertical;
+  memcpy(&raw_vertical, &tmp_vertical, sizeof(tmp_vertical));
+  if (raw_vertical != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(4, this->_internal_vertical(), target);
+  }
+
+  // float pitch = 5;
+  static_assert(sizeof(uint32_t) == sizeof(float), "Code assumes uint32_t and float are the same size.");
+  float tmp_pitch = this->_internal_pitch();
+  uint32_t raw_pitch;
+  memcpy(&raw_pitch, &tmp_pitch, sizeof(tmp_pitch));
+  if (raw_pitch != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(5, this->_internal_pitch(), target);
+  }
+
+  // float roll = 6;
+  static_assert(sizeof(uint32_t) == sizeof(float), "Code assumes uint32_t and float are the same size.");
+  float tmp_roll = this->_internal_roll();
+  uint32_t raw_roll;
+  memcpy(&raw_roll, &tmp_roll, sizeof(tmp_roll));
+  if (raw_roll != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(6, this->_internal_roll(), target);
+  }
+
+  // float yaw = 7;
+  static_assert(sizeof(uint32_t) == sizeof(float), "Code assumes uint32_t and float are the same size.");
+  float tmp_yaw = this->_internal_yaw();
+  uint32_t raw_yaw;
+  memcpy(&raw_yaw, &tmp_yaw, sizeof(tmp_yaw));
+  if (raw_yaw != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(7, this->_internal_yaw(), target);
+  }
+
+  if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
+    target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+        _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:rov.telemetry.ThrusterOrientation)
+  return target;
+}
+
+size_t ThrusterOrientation::ByteSizeLong() const {
+// @@protoc_insertion_point(message_byte_size_start:rov.telemetry.ThrusterOrientation)
+  size_t total_size = 0;
+
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  // float forward = 2;
+  static_assert(sizeof(uint32_t) == sizeof(float), "Code assumes uint32_t and float are the same size.");
+  float tmp_forward = this->_internal_forward();
+  uint32_t raw_forward;
+  memcpy(&raw_forward, &tmp_forward, sizeof(tmp_forward));
+  if (raw_forward != 0) {
+    total_size += 1 + 4;
+  }
+
+  // float strafe = 3;
+  static_assert(sizeof(uint32_t) == sizeof(float), "Code assumes uint32_t and float are the same size.");
+  float tmp_strafe = this->_internal_strafe();
+  uint32_t raw_strafe;
+  memcpy(&raw_strafe, &tmp_strafe, sizeof(tmp_strafe));
+  if (raw_strafe != 0) {
+    total_size += 1 + 4;
+  }
+
+  // float vertical = 4;
+  static_assert(sizeof(uint32_t) == sizeof(float), "Code assumes uint32_t and float are the same size.");
+  float tmp_vertical = this->_internal_vertical();
+  uint32_t raw_vertical;
+  memcpy(&raw_vertical, &tmp_vertical, sizeof(tmp_vertical));
+  if (raw_vertical != 0) {
+    total_size += 1 + 4;
+  }
+
+  // float pitch = 5;
+  static_assert(sizeof(uint32_t) == sizeof(float), "Code assumes uint32_t and float are the same size.");
+  float tmp_pitch = this->_internal_pitch();
+  uint32_t raw_pitch;
+  memcpy(&raw_pitch, &tmp_pitch, sizeof(tmp_pitch));
+  if (raw_pitch != 0) {
+    total_size += 1 + 4;
+  }
+
+  // float roll = 6;
+  static_assert(sizeof(uint32_t) == sizeof(float), "Code assumes uint32_t and float are the same size.");
+  float tmp_roll = this->_internal_roll();
+  uint32_t raw_roll;
+  memcpy(&raw_roll, &tmp_roll, sizeof(tmp_roll));
+  if (raw_roll != 0) {
+    total_size += 1 + 4;
+  }
+
+  // float yaw = 7;
+  static_assert(sizeof(uint32_t) == sizeof(float), "Code assumes uint32_t and float are the same size.");
+  float tmp_yaw = this->_internal_yaw();
+  uint32_t raw_yaw;
+  memcpy(&raw_yaw, &tmp_yaw, sizeof(tmp_yaw));
+  if (raw_yaw != 0) {
+    total_size += 1 + 4;
+  }
+
+  return MaybeComputeUnknownFieldsSize(total_size, &_impl_._cached_size_);
+}
+
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData ThrusterOrientation::_class_data_ = {
+    ::PROTOBUF_NAMESPACE_ID::Message::CopyWithSourceCheck,
+    ThrusterOrientation::MergeImpl
+};
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*ThrusterOrientation::GetClassData() const { return &_class_data_; }
+
+
+void ThrusterOrientation::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg) {
+  auto* const _this = static_cast<ThrusterOrientation*>(&to_msg);
+  auto& from = static_cast<const ThrusterOrientation&>(from_msg);
+  // @@protoc_insertion_point(class_specific_merge_from_start:rov.telemetry.ThrusterOrientation)
+  GOOGLE_DCHECK_NE(&from, _this);
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  static_assert(sizeof(uint32_t) == sizeof(float), "Code assumes uint32_t and float are the same size.");
+  float tmp_forward = from._internal_forward();
+  uint32_t raw_forward;
+  memcpy(&raw_forward, &tmp_forward, sizeof(tmp_forward));
+  if (raw_forward != 0) {
+    _this->_internal_set_forward(from._internal_forward());
+  }
+  static_assert(sizeof(uint32_t) == sizeof(float), "Code assumes uint32_t and float are the same size.");
+  float tmp_strafe = from._internal_strafe();
+  uint32_t raw_strafe;
+  memcpy(&raw_strafe, &tmp_strafe, sizeof(tmp_strafe));
+  if (raw_strafe != 0) {
+    _this->_internal_set_strafe(from._internal_strafe());
+  }
+  static_assert(sizeof(uint32_t) == sizeof(float), "Code assumes uint32_t and float are the same size.");
+  float tmp_vertical = from._internal_vertical();
+  uint32_t raw_vertical;
+  memcpy(&raw_vertical, &tmp_vertical, sizeof(tmp_vertical));
+  if (raw_vertical != 0) {
+    _this->_internal_set_vertical(from._internal_vertical());
+  }
+  static_assert(sizeof(uint32_t) == sizeof(float), "Code assumes uint32_t and float are the same size.");
+  float tmp_pitch = from._internal_pitch();
+  uint32_t raw_pitch;
+  memcpy(&raw_pitch, &tmp_pitch, sizeof(tmp_pitch));
+  if (raw_pitch != 0) {
+    _this->_internal_set_pitch(from._internal_pitch());
+  }
+  static_assert(sizeof(uint32_t) == sizeof(float), "Code assumes uint32_t and float are the same size.");
+  float tmp_roll = from._internal_roll();
+  uint32_t raw_roll;
+  memcpy(&raw_roll, &tmp_roll, sizeof(tmp_roll));
+  if (raw_roll != 0) {
+    _this->_internal_set_roll(from._internal_roll());
+  }
+  static_assert(sizeof(uint32_t) == sizeof(float), "Code assumes uint32_t and float are the same size.");
+  float tmp_yaw = from._internal_yaw();
+  uint32_t raw_yaw;
+  memcpy(&raw_yaw, &tmp_yaw, sizeof(tmp_yaw));
+  if (raw_yaw != 0) {
+    _this->_internal_set_yaw(from._internal_yaw());
+  }
+  _this->_internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+}
+
+void ThrusterOrientation::CopyFrom(const ThrusterOrientation& from) {
+// @@protoc_insertion_point(class_specific_copy_from_start:rov.telemetry.ThrusterOrientation)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool ThrusterOrientation::IsInitialized() const {
+  return true;
+}
+
+void ThrusterOrientation::InternalSwap(ThrusterOrientation* other) {
+  using std::swap;
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  ::PROTOBUF_NAMESPACE_ID::internal::memswap<
+      PROTOBUF_FIELD_OFFSET(ThrusterOrientation, _impl_.yaw_)
+      + sizeof(ThrusterOrientation::_impl_.yaw_)
+      - PROTOBUF_FIELD_OFFSET(ThrusterOrientation, _impl_.forward_)>(
+          reinterpret_cast<char*>(&_impl_.forward_),
+          reinterpret_cast<char*>(&other->_impl_.forward_));
+}
+
+::PROTOBUF_NAMESPACE_ID::Metadata ThrusterOrientation::GetMetadata() const {
+  return ::_pbi::AssignDescriptors(
+      &descriptor_table_telemetry_2eproto_getter, &descriptor_table_telemetry_2eproto_once,
+      file_level_metadata_telemetry_2eproto[4]);
+}
+
+// ===================================================================
+
 class test::_Internal {
  public:
 };
@@ -1394,7 +2107,7 @@ void test::InternalSwap(test* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata test::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_telemetry_2eproto_getter, &descriptor_table_telemetry_2eproto_once,
-      file_level_metadata_telemetry_2eproto[3]);
+      file_level_metadata_telemetry_2eproto[5]);
 }
 
 // @@protoc_insertion_point(namespace_scope)
@@ -1412,6 +2125,14 @@ Arena::CreateMaybeMessage< ::rov::telemetry::SensorData >(Arena* arena) {
 template<> PROTOBUF_NOINLINE ::rov::telemetry::JoystickCommand*
 Arena::CreateMaybeMessage< ::rov::telemetry::JoystickCommand >(Arena* arena) {
   return Arena::CreateMessageInternal< ::rov::telemetry::JoystickCommand >(arena);
+}
+template<> PROTOBUF_NOINLINE ::rov::telemetry::ThrusterMap*
+Arena::CreateMaybeMessage< ::rov::telemetry::ThrusterMap >(Arena* arena) {
+  return Arena::CreateMessageInternal< ::rov::telemetry::ThrusterMap >(arena);
+}
+template<> PROTOBUF_NOINLINE ::rov::telemetry::ThrusterOrientation*
+Arena::CreateMaybeMessage< ::rov::telemetry::ThrusterOrientation >(Arena* arena) {
+  return Arena::CreateMessageInternal< ::rov::telemetry::ThrusterOrientation >(arena);
 }
 template<> PROTOBUF_NOINLINE ::rov::telemetry::test*
 Arena::CreateMaybeMessage< ::rov::telemetry::test >(Arena* arena) {
