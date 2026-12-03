@@ -26,8 +26,8 @@ nodes:
     cmd: "python3 testing/hello_pub.py"
     mode: "all"
 
-  - name: "ZMQ Go2RTC Video Node"
+  - name: "ZMQ MediaMTX Video Node"
     cwd: "."
-    cmd: "python3 src/zmq/python/videos/go2rtc_node.py"
+    cmd: "python3 src/zmq/python/videos/mediamtx_node.py"
     mode: "all"
 

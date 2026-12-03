@@ -1,0 +1,18 @@
+paths:
+  camera_1:
+
+  camera_2:
+
+  camera_3:
+
+  camera_4:
+
+  cv_camera:
+
+rtspAddress: "192.168.1.20:8554" # rtsp://192.168.1.20:8554/camera_1
+webrtc: yes
+
+# Disable unused protocols
+rtmp: no
+srt: no
+hls: no

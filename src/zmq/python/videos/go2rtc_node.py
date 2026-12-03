@@ -39,17 +39,18 @@ class Go2rtcNode:
         self.start_go2rtc_server()
 
     def get_local_ip(self) -> str:
-        output = subprocess.check_output(
-            ["ip", "-4", "addr", "show", "enx00e04c688f71"],
-            text=True
-        )
+        #output = subprocess.check_output(
+        #    ["ip", "-4", "addr", "show", "enx00e04c688f71"],
+        #    text=True
+        #)
 
-        match = re.search(r"inet (\d+\.\d+\.\d+\.\d+)", output)
+        #match = re.search(r"inet (\d+\.\d+\.\d+\.\d+)", output)
 
-        if match:
-            return match.group(1)
+        #if match:
+        #    return match.group(1)
 
-        raise RuntimeError("IPv4 address not found on enx00e04c688f71")
+        #raise RuntimeError("IPv4 address not found on enx00e04c688f71")
+        return "192.168.1.20"
 
     def publish_ip_address(self):
         ip = self.get_local_ip()

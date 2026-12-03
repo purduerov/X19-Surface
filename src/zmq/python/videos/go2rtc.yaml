@@ -7,6 +7,9 @@ rtsp:
 mjpeg:
   listen: ":8080"
 
+webrtc:
+  listen: "8555"
+
 mp4: false
 
 streams:
