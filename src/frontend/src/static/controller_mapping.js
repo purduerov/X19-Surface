@@ -4,7 +4,7 @@
  */
 
 // Global state variables
-let socket = io();
+const controllerMappingSocket = io();
 let lastHeartbeat = 0;
 let controllerReportedActive = false;
 let connectedControllerCount = 0;
@@ -22,12 +22,12 @@ document.addEventListener('DOMContentLoaded', function() {
 
 // -------------------- Socket Event Handlers --------------------
 
-socket.on('connect', function() {
+controllerMappingSocket.on('connect', function() {
     // Log
     console.log("Socket connected");
 });
 
-socket.on('disconnect', function() {
+controllerMappingSocket.on('disconnect', function() {
     // Log
     console.log("Socket disconnected");
     controllerReportedActive = false;
@@ -41,7 +41,7 @@ socket.on('disconnect', function() {
     
 });
 
-socket.on('rov_velocity', function(data) {
+controllerMappingSocket.on('rov_velocity', function(data) {
     data = typeof data === 'string' ? JSON.parse(data) : data;
 
     if (data.current_config !== activeMappingName) {
@@ -114,7 +114,7 @@ function updateVelocityDisplay(data) {
     `;
 }
 
-socket.on('heartbeat', function(msg) {
+controllerMappingSocket.on('heartbeat', function(msg) {
     try {
         const data = typeof msg === 'string' ? JSON.parse(msg) : msg;
 
@@ -134,7 +134,7 @@ socket.on('heartbeat', function(msg) {
     }
 });
 
-socket.on('active-mapping-update', function(data) {
+controllerMappingSocket.on('active-mapping-update', function(data) {
     if (data && data.name) {
         activeMappingName = data.name;
         document.getElementById('active-mapping-name').textContent = activeMappingName;
@@ -365,7 +365,10 @@ function saveCurrentConfig(callback) {
             // If this was the active configuration, re-activate it to apply changes
             if (isActive) {
                 console.log('Re-activating configuration after save:', saveName);
-                socket.emit('frontend-updateControllerMapping', { name: saveName });
+                controllerMappingSocket.emit(
+                    'frontend-updateControllerMapping',
+                    { name: saveName }
+                );
             }
             
             if (typeof callback === 'function') callback();
@@ -459,7 +462,10 @@ function activateCurrentConfig() {
     // Save first to ensure latest changes are activated
     saveCurrentConfig(() => {
         // Emit event to activate the mapping
-        socket.emit('frontend-updateControllerMapping', { name: configName });
+        controllerMappingSocket.emit(
+            'frontend-updateControllerMapping',
+            { name: configName }
+        );
         
         // Update UI state
         activeMappingName = configName;
@@ -474,7 +480,7 @@ function resetThrusters() {
     console.log("Sending reset thrusters command");
     
     // Send the reset thrusters event
-    socket.emit('frontend-resetThrusters');
+    controllerMappingSocket.emit('frontend-resetThrusters');
     
     // Provide visual feedback
     const resetBtn = document.getElementById('reset-thrusters-btn');

@@ -219,9 +219,6 @@ socket.on('connect', function() {
 socket.on('disconnect', function() {
   console.log("Socket disconnected");
   updateFrontendStatus(false);
-  
-  // Optional: mark core as disconnected immediately on socket disconnect
-  // updateCoreStatus('disconnected');
 });
 
 // Handle heartbeat events to track core status
